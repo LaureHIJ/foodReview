@@ -1,0 +1,64 @@
+/* 기본 테마 설정 */
+:root {
+    --primary: #5d5fef;
+    --primary-gradient: linear-gradient(135deg, #6c5ce7, #a29bfe);
+    --bg: #f5f6fa;
+    --card-bg: #ffffff;
+    --text-main: #2d3436;
+    --text-sub: #636e72;
+}
+
+body {
+    font-family: 'Pretendard', sans-serif;
+    background: var(--bg);
+    color: var(--text-main);
+    margin: 0; display: flex; justify-content: center;
+}
+
+/* 모바일 우선 컨테이너 */
+.container { width: 100%; max-width: 480px; min-height: 100vh; padding: 20px; box-sizing: border-box; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; }
+
+/* 버튼 공통 스타일 */
+.btn { border: none; border-radius: 12px; font-weight: 700; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; justify-content: center; }
+.btn:active { transform: scale(0.96); }
+
+.btn-open-modal { background: var(--primary-gradient); color: white; padding: 12px 20px; box-shadow: 0 4px 12px rgba(108, 92, 231, 0.3); }
+.btn-chart { background: #fff; color: var(--primary); border: 1px solid var(--primary); padding: 10px 16px; }
+.btn-main { background: var(--primary-gradient); color: white; width: 100%; padding: 16px; font-size: 16px; }
+.btn-save-review { background: #00b894; color: white; padding: 12px 30px; border-radius: 25px; width: fit-content; align-self: center; margin-top: 10px; }
+
+/* 리스트 카드 디자인 */
+.day-section { background: var(--card-bg); border-radius: 16px; margin-bottom: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); overflow: hidden; }
+.day-header { padding: 16px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.thumb-box { width: 60px; height: 60px; border-radius: 10px; overflow: hidden; background: #eee; }
+.thumb-box img { width: 100%; height: 100%; object-fit: cover; }
+
+/* 아코디언 애니메이션을 위한 클래스 */
+.meal-list { display: none; background: #fff; border-top: 1px solid #f1f3f5; }
+.meal-list.active { display: block; }
+
+.meal-item { padding: 16px; border-bottom: 1px solid #f8f9fa; display: flex; gap: 12px; align-items: center; }
+.meal-img-large { width: 70px; height: 70px; border-radius: 10px; object-fit: cover; }
+.meal-info { flex: 1; }
+
+/* 모달 애니메이션 및 배경 */
+.modal-overlay {
+    display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); z-index: 9999;
+    justify-content: center; align-items: flex-end; /* 아래에서 올라오는 팝업 */
+}
+.modal-content {
+    background: white; width: 100%; max-width: 480px; border-radius: 24px 24px 0 0;
+    padding: 24px; box-sizing: border-box; animation: slideUp 0.3s ease-out;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+
+/* 입력창 스타일 */
+#imgPreview { width: 100%; aspect-ratio: 1/1; object-fit: cover; border-radius: 12px; margin-bottom: 16px; display: none; }
+input, select, textarea { background: #f1f3f5; border: none; border-radius: 10px; padding: 12px; margin-bottom: 12px; width: 100%; box-sizing: border-box; }
+
+/* 하루 총평 폼 영역 */
+.daily-review-form { background: #fcfcfc; padding: 20px; border-top: 2px dashed #eee; display: flex; flex-direction: column; }
+.day-rating-badge { color: #f1c40f; font-weight: bold; }

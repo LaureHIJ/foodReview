@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Food Reviewer | 식단을 리뷰하고 몸상태 체크해보기 </title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Food Reviewer</h1>
+            <div style="display: flex; gap: 8px;">
+                <button class="btn btn-chart" onclick="openChartModal()">📈 추이 보기</button>
+                <button class="btn btn-open-modal" onclick="openModal()">+ 기록</button>
+            </div>
+        </header>
+
+        <div class="controls">
+            <input type="text" id="search" placeholder="식단 또는 리뷰 검색..." onkeyup="render()">
+            <select id="sort" onchange="render()">
+                <option value="latest">최신순</option>
+                <option value="rating">평점순</option>
+            </select>
+        </div>
+
+        <div id="logList"></div>
+    </div>
+
+    <div id="modal" class="modal-overlay" onclick="if(event.target === this) closeModal()">
+        <div class="modal-content">
+            <h3>🍴 식단 기록하기</h3>
+            <img id="imgPreview"> <input type="file" id="inputImg" accept="image/*" onchange="previewImage(this)">
+            <div style="display: flex; gap: 8px;">
+                <input type="date" id="inputDate">
+                <input type="time" id="inputTime">
+            </div>
+            <textarea id="inputDesc" placeholder="어떤 식사였는지 적어주세요..."></textarea>
+            <div class="modal-btns">
+                <button class="btn btn-main" onclick="addMeal()">💾 저장하기</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="chartModal" class="modal-overlay" onclick="if(event.target === this) closeChartModal()">
+        <div class="modal-content" style="align-self: center; border-radius: 20px;">
+            <h3>📊 체중 변화 추이</h3>
+            <div style="width: 100%; height: 300px;">
+                <canvas id="weightChart"></canvas> </div>
+            <button class="btn btn-main" onclick="closeChartModal()" style="margin-top: 20px;">닫기</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
